@@ -1,0 +1,395 @@
+@import url('https://fonts.googleapis.com/css2?family=Exo+2:ital,wght@0,100..900;1,100..900&family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap');
+
+:root {
+   /* Colors */
+   --color-bg: #0a0f1c;             /* Deep navy/black for cinema feel */
+   --color-bg-alt: #111827;         /* Dark gray-blue */
+   --color-primary: #6c63ff;        /* Neon purple accent */
+   --color-secondary: #00f5d4;      /* Aqua neon for contrast */
+   --color-accent: #ff4ecd;   
+   --color-accent-hover: #f66fd0;      /* Pink highlight */
+   --color-text: #e5e7eb;           /* Soft white text */
+   --color-text-muted: #9ca3af;     /* Muted gray text */
+   --color-card: #1f2937;           /* Card background */
+   --color-hover: #2a3348;          /* Hover effect */
+ 
+   /* Gradients */
+   --gradient-hero: linear-gradient(135deg, #6c63ff, #00f5d4);
+   --gradient-button: linear-gradient(135deg, #ff4ecd, #6c63ff);
+ 
+   /* Font sizes with clamp for responsiveness */
+   --fs-xs: clamp(0.75rem, 0.7vw, 0.85rem);
+   --fs-sm: clamp(0.9rem, 0.9vw, 1rem);
+   --fs-base: clamp(1rem, 1vw, 1.125rem);
+   --fs-md: clamp(1.25rem, 1.5vw, 1.5rem);
+   --fs-lg: clamp(1.75rem, 2vw, 2rem);
+   --fs-xl: clamp(2.5rem, 3vw, 3rem);
+ 
+   /* Fonts */
+   --font-primary: 'Orbitron', sans-serif;   /* Futuristic headings */
+   --font-secondary: 'Inter', sans-serif;    /* Clean body text */
+ 
+   /* Spacing */
+   --spacing-sm: 0.5rem;
+   --spacing-md: 1rem;
+   --spacing-lg: 2rem;
+   --spacing-xl: 3rem;
+ 
+   /* UI Styling */
+   --radius: 16px;
+   --shadow: 0 8px 20px rgba(0, 0, 0, 0.6);
+ }
+ 
+ 
+*{
+   font-family: "Exo 2", sans-serif;
+   margin: 0;
+   padding: 0;
+   box-sizing: border-box;
+}
+body{
+   width: 100%;
+   height: 100vh;
+   display: flex;
+   flex-direction: column;
+   align-items: center;
+   background-color: var(--color-bg);
+   color: var(--color-text);
+   position: relative;
+}
+.mainContainer{
+   width: 95%;
+   height: 100%;
+   display: flex;
+   flex-direction: column;
+   align-items: center;
+   margin-top: 80px;
+   background-color: var(--color-bg-alt);
+   padding: 30px;
+   border-radius: var(--radius);
+}
+.searchBarContainer{
+   width: 100%;
+   display: flex;
+   flex-direction: column;
+   align-items: center;
+}
+.searchBarContainer h1{
+   text-align: center;
+   font-size: var(--fs-xl);
+   color: var(--color-accent);
+   margin: 10px;
+}
+.searchBarContainer p{
+   margin-bottom: 10px;
+   text-align: center;
+}
+.searchBarContainer .searchBar{
+   width: 70%;
+   height: 49px;
+   display: flex;
+   flex-direction: row;
+   flex-wrap: nowrap;
+}
+.searchBarContainer .searchBar input{
+   width: 80%;
+   background-color: var(--color-hover);
+   border-radius: 50px 0 0 50px;
+   padding-left: 18px;
+   outline: none;
+   border: none;
+   color: white;
+   font-size: 17px;
+}
+.searchBarContainer .searchBar input::placeholder{
+   color: var(--color-text);
+}
+.searchBarContainer .searchBar button{
+   width: 20%;
+   outline: none;
+   border: none;
+   background-color: var(--color-accent);
+   color: white;
+   font-weight: 700;
+   font-size: 18px;
+   border-radius: 0 50px 50px 0;
+   cursor: pointer;
+}
+.searchBarContainer .searchBar button:hover{
+   background-color: var(--color-accent-hover);
+}
+.searchResult{
+   width: 100%;
+   height: auto;
+   justify-content: center;
+   display: grid;
+   grid-template-columns: repeat(2, 1fr);
+   gap: 10px;
+}
+.cards{
+   height: auto;
+   padding: 10px;
+   background-color: var(--color-card);
+   border-radius: var(--radius);
+   cursor: pointer;
+}
+.cards:hover{
+   background-color: var(--color-hover);
+}
+.cards .movieImg1{
+   width: auto;
+   border-radius: 5px;
+   height: 200px;
+}
+.cards .rows{
+   color: white;
+   word-break: keep-all;
+   align-items: baseline;
+   background-color: var(--color-bg-alt);
+   padding: 5px 8px ;
+}
+.cards .rightSide{
+   display: flex;
+   flex-direction: column;
+   gap: 5px;
+}
+.cards .twoColumns{
+   display: flex;
+   gap: 5px;
+   flex-direction: row;
+   align-items: flex-start;
+}
+.cards span{
+   color: var(--color-text-muted);
+}
+.movieDetails{
+   height: 650px;
+   width: 100%;
+   background-color: var(--color-card);
+   border-radius: var(--radius);
+   margin-top: 55px;
+   padding: 20px;
+   display: none;
+   flex-direction: column;
+   align-items: center;
+}
+.twoColumns{
+   width: 100%;
+   display: flex;
+   align-items: center;
+   flex-direction: row;
+   gap: 20px;
+   height: 100%;
+}
+.movieDetails .leftSide{
+   max-width: 60%;
+   height: 100%;
+   border-radius: var(--radius);
+}
+.movieDetails .rightSide{
+   width: 40%;
+   height: 100%;
+   display: flex;
+   flex-direction: column;
+   gap: 10px;
+}
+.movieDetails .movieImg2{
+   width: 100%;
+   height: 100%;
+   border-radius: var(--radius);
+}
+.cardDetail{
+   width: 100%;
+   height: 100%;
+   position: relative;
+}
+.rows{
+   display: flex;
+   flex-direction: row;
+   align-items: baseline;
+   gap: 5px;
+}
+.x{
+   position: absolute;
+   right: 0px;
+   top: 0px;
+   font-size: 2.3rem;
+   color: var(--color-accent);
+   background: none;border: none;
+   outline: none;
+   cursor: pointer;
+}
+.container {
+   --uib-size: 40px;
+   --uib-color: var(--color-accent);
+   --uib-speed: .8s;
+   --uib-bg-opacity: 0.1;
+   height: var(--uib-size);
+   width: var(--uib-size);
+   transform-origin: center;
+   animation: rotate var(--uib-speed) linear infinite;
+   will-change: transform;
+   overflow: visible;
+ }
+
+ .car {
+   fill: none;
+   stroke: var(--uib-color);
+   stroke-dasharray: 25, 75;
+   stroke-dashoffset: 0;
+   stroke-linecap: round;
+   transition: stroke 0.5s ease;
+ }
+
+ .track {
+   fill: none;
+   stroke: var(--uib-color);
+   opacity: var(--uib-bg-opacity);
+   transition: stroke 0.5s ease;
+ }
+
+ @keyframes rotate {
+   100% {
+     transform: rotate(360deg);
+   }
+ }
+ .loadingSpinner{
+   display: none;
+   height: 50px;
+   width: 50px;
+   align-items: center;
+   justify-content: center;
+   margin-top: 55px;
+ }
+ .errorMesssage{
+   color: White;
+   font-size: 2rem;
+   text-align: center; 
+ }
+ .errorMessageDisplay{
+   width: 100%;
+   display: flex;
+   flex-direction: row;
+   align-items: center;
+   justify-content: center;
+   margin-top: 55px;
+ }
+.searchResult1{
+   margin-top: 55px;
+}
+.searchResult1 p{
+   margin-bottom: 15px;
+   text-align: center;
+   color: var(--color-accent-hover);
+   position: relative;
+   padding: 5px;
+}
+.searchResult1 p::after{
+   content: '';
+   position: absolute;
+   bottom: 0;
+   height: 2px ;
+   width: 100%;
+   background-color: var(--color-accent-hover);
+   left: 0;
+}
+.copyRight{
+   position: absolute;
+   bottom: 0;
+   width: 100%;
+   height: 50px;
+   display: flex;
+   align-items: center;
+   justify-content: center;
+}
+/* ========= Responsive Design ========= */
+@media (max-width: 1024px) {
+   .searchBarContainer .searchBar {
+      width: 90%;
+   }
+   .movieDetails{
+      height: auto;
+   }
+   .movieDetails .twoColumns {
+      flex-direction: column;
+      align-items: center;
+   }
+   .movieDetails .leftSide, 
+   .movieDetails .rightSide {
+      width: 100%;
+      max-width: 100%;
+      height: auto;
+   }
+   .movieDetails .movieImg2 {
+      height: auto;
+   }
+}
+
+@media (max-width: 768px) {
+   .searchResult {
+      grid-template-columns: 1fr; /* Single column for cards */
+   }
+   .movieDetails{
+      height: auto;
+   }
+   .searchBarContainer h1 {
+      font-size: var(--fs-lg);
+   }
+   .searchBarContainer .searchBar input {
+      font-size: 15px;
+   }
+   .searchBarContainer .searchBar button {
+      font-size: 16px;
+   }
+   .cards .movieImg1 {
+      height: 180px;
+   }
+}
+
+@media (max-width: 480px) {
+   .mainContainer {
+      padding: 15px;
+      margin-top: 60px;
+      height: 100vh;
+   }
+   .movieDetails{
+      height: auto;
+   }
+   .searchBarContainer h1 {
+      font-size: var(--fs-md);
+   }
+   .searchBarContainer p {
+      font-size: var(--fs-sm);
+   }
+   .searchBarContainer .searchBar {
+      flex-direction: column;
+      height: 80px;
+      width: 100%;
+   }
+   .searchBarContainer .searchBar input,
+   .searchBarContainer .searchBar button {
+      width: 100%;
+      border-radius: 50px;
+      height: 45px;
+      margin-bottom: 8px;
+   }
+   .movieDetails {
+      padding: 10px;
+   }
+   .searchResult{
+      width: 100%;
+      padding: 3px;
+      height: 100%;
+   }
+   .cards {
+      padding: 8px;
+      min-width: 150px;
+   }
+   .cards .movieImg1 {
+      height: 150px;
+   }
+   .errorMesssage {
+      font-size: 1.5rem;
+   }
+   
+}

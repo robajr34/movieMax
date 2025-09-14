@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+   <meta charset="UTF-8">
+   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+   <title>MovieMax</title>
+   <link rel="stylesheet" href="style.css">
+   <script src="script.js" defer></script>
+</head>
+<body>
+   <div class="mainContainer" id="mainContainer">
+
+      <div class="searchBarContainer" id="searchBarContainer">
+         <h1 class="WebsiteName" id="websiteName">MovieMax</h1>
+         <p class="websiteInfo" id="websiteInfo">Get movie recommendation from MovieMax.</p>
+         <div class="searchBar">
+            <input type="text" id="searchInput" class="searchInput" placeholder="search for movies">
+            <button id="searchBtn" class="searchBtn">Search</button>
+         </div>
+      </div>
+
+      <div class="loadingSpinner" id="loadingSpinner">
+         <svg class="container" viewBox="0 0 40 40" height="40" width="40">
+            <circle class="track"cx="20" cy="20" r="17.5" pathlength="100" stroke-width="5px" fill="none" />
+            <circle class="car"cx="20" cy="20" r="17.5" pathlength="100" stroke-width="5px" fill="none" />
+         </svg>
+      </div>
+      <div class="errorMessageDisplay" id="errorMessageDisplay"></div>
+      <div class="searchResult1" id="searchResult1">
+         <p id="foundItem"></p>
+         <div id="searchResult" class="searchResult"></div>
+      </div>
+      <div class="movieDetails" id="movieDetails"></div>
+      </div>
+
+   </div>
+   <div class="copyRight" id="copyRight">
+      <p>&copy; 2025 Developed by Robera</p>
+   </div>
+</body>
+</html>
